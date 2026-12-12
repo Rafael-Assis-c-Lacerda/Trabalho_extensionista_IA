@@ -1,0 +1,8 @@
+# Depois que tudo funcionar, rode "pip freeze | grep -i -E 'tensorflow|gradio|keras'"
+# e FIXE as versoes exatas aqui (ex.: tensorflow==2.xx.x, gradio==x.xx.x).
+# Use no notebook da oficina a MESMA versao do TensorFlow usada no treino
+# (o treinar_modelo.py imprime a versao no final).
+tensorflow>=2.15
+gradio>=4.0
+numpy
+pillow
