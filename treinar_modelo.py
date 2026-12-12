@@ -1,22 +1,3 @@
-"""Treina um classificador de gatos e cachorros (saida sigmoid = P(cachorro)).
-
-Uso:
-  # modelo normal (baixa o dataset Cats vs Dogs automaticamente)
-  python treinar_modelo.py
-
-  # se o download falhar, use um zip baixado manualmente
-  python treinar_modelo.py --zip cats_and_dogs.zip
-
-  # modelo enviesado a partir de uma pasta sua, com transfer learning
-  # (recomendado quando ha poucas fotos: ~100-200)
-  python treinar_modelo.py --pasta meus_dados --saida modelo_enviesado.keras --transfer
-
-A pasta precisa ter duas subpastas: "gato" e "cachorro". A ordem das classes
-e fixada no codigo (gato = 0, cachorro = 1).
-
---transfer usa a MobileNetV2 com pesos do ImageNet. Os pesos sao baixados na
-primeira execucao, entao rode uma vez COM internet antes da oficina.
-"""
 import argparse
 import os
 import shutil
@@ -27,10 +8,10 @@ from PIL import Image
 from tensorflow import keras
 from tensorflow.keras import layers
 
-CLASSES = ["gato", "cachorro"]  # gato = 0, cachorro = 1
+CLASSES = ["gato", "cachorro"]
 LOTE = 32
-# Fontes tentadas em ordem. A da Microsoft (25 mil fotos) saiu do ar (404);
-# a do Google (3 mil fotos) e a usada nos tutoriais do TensorFlow.
+
+
 URLS = [
     "https://download.mlcc.google.com/mledu-datasets/cats_and_dogs_filtered.zip",
 ]
@@ -38,9 +19,6 @@ EXT = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
 
 
 def organizar_zip(zip_path, destino):
-    """Extrai um zip qualquer de gatos/cachorros e junta as imagens em
-    destino/gato e destino/cachorro (aceita Cat/Dog, cat/dog, cats/dogs,
-    inclusive separadas em train/validation)."""
     tmp = destino + "_tmp"
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(tmp)
@@ -69,7 +47,6 @@ def organizar_zip(zip_path, destino):
 
 
 def baixar_dataset(zip_local=None):
-    """Prepara o dataset em dados_caes_gatos/{gato,cachorro}."""
     destino = "dados_caes_gatos"
     if os.path.isdir(destino):
         return destino
@@ -95,8 +72,6 @@ def baixar_dataset(zip_local=None):
 
 
 def remover_corrompidas_dataset(pasta):
-    """SO PARA O DATASET BAIXADO: remove arquivos que nao sao JPEG com JFIF
-    (o dataset tem alguns corrompidos). Nunca use na sua propria pasta."""
     removidas = 0
     for sub in os.listdir(pasta):
         caminho_sub = os.path.join(pasta, sub)
@@ -117,8 +92,6 @@ def remover_corrompidas_dataset(pasta):
 
 
 def separar_invalidas(pasta):
-    """Para a SUA pasta: nao apaga nada. Imagens que o PIL nao consegue abrir
-    sao MOVIDAS para '<pasta>_invalidas' (fora da pasta de treino)."""
     destino = pasta.rstrip("/\\") + "_invalidas"
     movidas = 0
     for sub in os.listdir(pasta):
@@ -153,12 +126,11 @@ def construir_modelo_simples(tam):
     x = layers.Flatten()(x)
     x = layers.Dropout(0.5)(x)
     x = layers.Dense(128, activation="relu")(x)
-    saida = layers.Dense(1, activation="sigmoid")(x)  # P(cachorro)
+    saida = layers.Dense(1, activation="sigmoid")(x)
     return keras.Model(entrada, saida)
 
 
 def construir_modelo_transfer(tam):
-    """MobileNetV2 congelada + cabeca nova. Funciona bem com poucas fotos."""
     base = keras.applications.MobileNetV2(
         input_shape=(tam, tam, 3), include_top=False, weights="imagenet")
     base.trainable = False
@@ -168,11 +140,11 @@ def construir_modelo_transfer(tam):
     ])
     entrada = keras.Input(shape=(tam, tam, 3))
     x = aumento(entrada)
-    x = layers.Rescaling(1.0 / 127.5, offset=-1)(x)  # 0-255 -> -1..1
+    x = layers.Rescaling(1.0 / 127.5, offset=-1)(x)
     x = base(x, training=False)
     x = layers.GlobalAveragePooling2D()(x)
     x = layers.Dropout(0.3)(x)
-    saida = layers.Dense(1, activation="sigmoid")(x)  # P(cachorro)
+    saida = layers.Dense(1, activation="sigmoid")(x)
     return keras.Model(entrada, saida)
 
 

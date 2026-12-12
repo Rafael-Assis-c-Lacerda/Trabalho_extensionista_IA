@@ -21,7 +21,7 @@ gatos com interface simples (Gradio) que funciona offline.
 
 ## Passo a passo
 
-1. **Instalar** (com internet, antes do dia): `pip install -r requirements.txt`
+1. **Instalar** : `pip install -r requirements.txt`
 2. **Treinar**: `python treinar_modelo.py` (baixa o dataset; no Colab com GPU é bem mais rápido). Gera `modelo_caes_gatos.keras`.
    O download da Microsoft (25 mil fotos) saiu do ar (404). O script tenta a seguir o espelho do Google
    usado nos tutoriais do TensorFlow (3 mil fotos; a precisão fica um pouco menor, ~75-80% com a CNN simples).
@@ -42,8 +42,6 @@ gatos com interface simples (Gradio) que funciona offline.
    Imagens que não abrem são movidas para `meus_dados_invalidas/`, nunca apagadas.
 6. **Versões**: depois de tudo funcionando, fixe as versões no `requirements.txt` e use no
    notebook o mesmo TensorFlow do treino (o script mostra a versão no final).
-7. **Ensaio**: teste com fotos de celular de pets reais. Uma CNN simples costuma ficar em
-   ~80-85%, então confirme que o momento "acerta" funciona antes do dia.
 
 ## Sugestão de imagens para os erros garantidos
 
@@ -67,18 +65,9 @@ Linguagem sem termos técnicos: "certeza" (em vez de sigmoid/confiança), "padr�
 
 ## Cuidados éticos
 
-- Fotos que o público mostrar pelo celular **não devem ser guardadas**. O app salva os uploads só temporariamente, na pasta `tmp_oficina` (ao lado do app). **Apague essa pasta ao final da oficina.**
+- Fotos que o público mostrar pelo celular **não devem ser guardadas**.
 - Não identifique participantes nas fotos ou no relatório sem autorização.
 
 ## Para o relatório
 
 Use o `resultados.csv` (imagem, o_que_e, resposta da IA, certeza como número, que dá para ordenar na planilha) e acrescente, para cada imagem, uma frase de reflexão: o que a IA respondeu e o que isso ensina.
-
-## Checklist antes da oficina
-
-- [ ] Treinou e a saída `Classes (0, 1): ['gato', 'cachorro']` apareceu
-- [ ] Ensaio com fotos de celular de pets reais
-- [ ] Imagens difíceis testadas e 8-10 copiadas para `imagens_oficina/`
-- [ ] Versões fixadas no `requirements.txt` (mesmo TensorFlow do treino)
-- [ ] App testado com o Wi-Fi desligado
-- [ ] Pasta `tmp_oficina` apagada ao final

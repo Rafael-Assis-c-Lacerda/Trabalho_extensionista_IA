@@ -1,16 +1,6 @@
-"""Interface da oficina "A IA acerta, erra... e nem sabe que errou".
-
-Roda offline (depois de instalar as dependencias e ter o modelo salvo):
-  python app_gradio.py
-
-Se existir tambem "modelo_enviesado.keras", aparece uma opcao para
-alternar entre o modelo normal e o enviesado (demonstracao bonus).
-
-Os uploads temporarios ficam em ./tmp_oficina: apague essa pasta ao final.
-"""
 import os
 
-# Precisa vir ANTES de importar o gradio.
+
 os.environ.setdefault("GRADIO_TEMP_DIR", os.path.abspath("tmp_oficina"))
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 
@@ -67,7 +57,7 @@ with gr.Blocks(title="A IA acerta, erra... e nem sabe que errou",
             saida_texto = gr.Textbox(label="Resposta", lines=2)
     if exemplos:
         gr.Examples(exemplos, inputs=entrada, label="Imagens preparadas")
-    # Sem botao: a resposta aparece ao enviar a imagem ou trocar a IA.
+
     entrada.change(classificar, [entrada, escolha], [saida_label, saida_texto])
     escolha.change(classificar, [entrada, escolha], [saida_label, saida_texto])
 

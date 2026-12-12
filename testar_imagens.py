@@ -1,15 +1,3 @@
-"""Testa todas as imagens de uma pasta e gera uma tabela (CSV) para o relatorio.
-
-Uso:
-  python testar_imagens.py imagens_candidatas
-  python testar_imagens.py imagens_candidatas --modelo modelo_caes_gatos.keras
-
-Nomeie os arquivos pelo que realmente sao (raposa1.jpg, lobo2.jpg, carro.jpg,
-desenho_cachorro.png...). A coluna o_que_e sai do nome (sem numeros no fim).
-O CSV sai ordenado por certeza (maior primeiro): os erros mais confiantes
-ficam no topo, os melhores para a mensagem "nem sabe que errou".
-Guarde as 8 a 10 melhores na pasta imagens_oficina.
-"""
 import argparse
 import csv
 import os
